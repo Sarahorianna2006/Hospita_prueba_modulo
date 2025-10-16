@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Bienvenido al Hospital San Vivente</h1>
+    <p>Escoge la acción que deseas realizar</p>
+    <div>
+        <a class="btn btn-primary btn-lg" asp-controller="Paciente" asp-action="Index">Paciente</a>
+        <a class="btn btn-primary btn-lg" asp-controller="Medico" asp-action="Index">Medico</a>
+        <a class="btn btn-primary btn-lg" asp-controller="Cita" asp-action="Index">Cita</a>
+    </div>
+</div>

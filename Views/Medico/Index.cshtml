@@ -1,0 +1,78 @@
+@model IEnumerable<Prueba14.Models.Medico>
+
+<h1>Acciones de Medicos</h1>
+
+<div class="row">
+    <div class="card">
+        <div class="card-body">
+            <form asp-action="CrearMedico">
+                    
+                <!--Mostrar errores generales (por ejemplo “ya existe el documento”)-->
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mt-3 d-flex flex-column">
+                    <label>Nombre</label>
+                    <input type="text" class="form-control" name="Nombre" placeholder="Ingrese el nombre"/>
+                </div>
+
+                <div class="mt-3 d-flex flex-column">
+                    <label form="">Documento</label>
+                    <input type="text" class="form-control" name="Documento" placeholder="Ingrese el documento">
+                </div>
+                    
+                <div class="mt-3 d-flex flex-column">
+                    <label form="">Especialidad</label>
+                    <input type="text" class="form-control" name="Especialidad" placeholder="Ingrese la especialidad">
+                </div>
+                    
+                <div class="mt-3 d-flex flex-column">
+                    <label form="">Telefono</label>
+                    <input type="text" class="form-control" name="Telefono" placeholder="Ingrese el telefono">
+                </div>
+                    
+                <div class="mt-3 d-flex flex-column">
+                    <label form="">Correo</label>
+                    <input type="text" class="form-control" name="Correo" placeholder="Ingrese el Correo">
+                </div>
+                <hr/>
+                <button type="submit" class="btn btn-primary w-100">Guardar Medico</button>
+                    
+            </form>
+        </div>
+    </div>
+    
+    <div class="table table-striped-columns">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Documento</th>
+                <th>Especialidad</th>
+                <th>Telefono</th>
+                <th>Correo</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Nombre</td>
+                    <td>@item.Documento</td>
+                    <td>@item.Especialidad</td>
+                    <td>@item.Telefono</td>
+                    <td>@item.Correo</td>
+                    <td>
+                        <a class="btn btn-warning btn-sm" asp-action="EditarMedico" asp-route-id="@item.Id">Editar Medico</a>
+                        <a class="btn btn-danger btn-sm" 
+                           asp-action="EliminarMedico"
+                           asp-route-id="@item.Id"
+                           onclick="return confirm('¿Estás seguro de eliminar este Medico -> @item.Nombre?')">Eliminar</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

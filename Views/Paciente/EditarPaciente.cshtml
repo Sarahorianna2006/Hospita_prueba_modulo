@@ -1,0 +1,35 @@
+@model Prueba14.Models.Paciente
+<h1>Editar Paciente</h1>
+
+<form asp-action="EditarPaciente" method="post">
+    <input type="hidden" asp-for="Id"/>
+    
+    <div class="mt-3 d-flex flex-column">
+        <label asp-for="Nombre"></label>
+        <input asp-for="Nombre" class="form-control" placeholder="Ingrese el nuevo nombre"/>
+    </div>
+    
+    <div class="mt-3 d-flex flex-column">
+        <label asp-for="Documento"></label>
+        <input asp-for="Documento" class="form-control" placeholder="Ingrese el nuevo documento"/>
+    </div>
+    
+    <div class="mt-3 d-flex flex-column">
+        <label asp-for="Edad"></label>
+        <input asp-for="Edad" class="form-control" placeholder="Ingrese la nueva edad"/>
+    </div>
+    
+    <div class="mt-3 d-flex flex-column">
+        <label asp-for="Telefono"></label>
+        <input asp-for="Telefono" class="form-control" placeholder="Ingrese el nuevo telefono"/>
+    </div>
+    
+    <div class="mt-3 d-flex flex-column">
+        <label asp-for="Correo"></label>
+        <input asp-for="Correo" class="form-control" placeholder="Ingrese el nuevo correo"/>
+    </div>
+    
+    <button type="submit" class="btn btn-success">Guardar Cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    
+</form>
