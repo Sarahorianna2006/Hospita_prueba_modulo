@@ -55,6 +55,44 @@ namespace Prueba14.Migrations
                     b.ToTable("citas");
                 });
 
+            modelBuilder.Entity("Prueba14.Models.HistorialCorreo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Asunto")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("CitaId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Destinatario")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("Enviado")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("ErrorMensaje")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("FechaEnvio")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Mensaje")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CitaId");
+
+                    b.ToTable("historialCorreos");
+                });
+
             modelBuilder.Entity("Prueba14.Models.Medico", b =>
                 {
                     b.Property<int>("Id")
@@ -137,6 +175,17 @@ namespace Prueba14.Migrations
                     b.Navigation("Medico");
 
                     b.Navigation("Paciente");
+                });
+
+            modelBuilder.Entity("Prueba14.Models.HistorialCorreo", b =>
+                {
+                    b.HasOne("Prueba14.Models.Cita", "Cita")
+                        .WithMany()
+                        .HasForeignKey("CitaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cita");
                 });
 
             modelBuilder.Entity("Prueba14.Models.Medico", b =>

@@ -42,6 +42,7 @@ public class CitaController : Controller
         catch (Exception e)
         {
             Console.WriteLine("Error al mostrar lista de paciente" +e.Message);
+            TempData["Error"] = "Error al mostrar lista de paciente";
             return RedirectToAction("Index");
         }
         
@@ -58,20 +59,8 @@ public class CitaController : Controller
         // Si el modelo no es válido (faltan campos requeridos)
         if (!ModelState.IsValid)
         {
-            foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
-            {
-                Console.WriteLine($"Error en modelo: {error.ErrorMessage}");
-            }
-
-            ViewBag.Pacientes = _context.pacientes.ToList();
-            ViewBag.Medicos = _context.medicos.ToList();
-
-            var citasInvalidas = await _context.citas
-                .Include(c => c.Paciente)
-                .Include(c => c.Medico)
-                .ToListAsync();
-
-            return View("Index", citasInvalidas);
+            TempData["ErrorMessage"] = "Por favor completa todo el formulario";
+            return RedirectToAction("Index");
         }
 
         // Validar horario duplicado
@@ -82,22 +71,17 @@ public class CitaController : Controller
             c.PacienteId == cita.PacienteId && c.Fecha == cita.Fecha);
 
         if (medicoOcupado)
+        {
+            TempData["Error"] = "El medico ya tiene una cita en este horario";
             ModelState.AddModelError("Horario", "El médico ya tiene una cita en ese horario.");
+            return RedirectToAction("Index");
+        }
 
         if (pacienteOcupado)
-            ModelState.AddModelError("Horario", "El paciente ya tiene una cita en ese horario.");
-
-        if (!ModelState.IsValid)
         {
-            ViewBag.Pacientes = _context.pacientes.ToList();
-            ViewBag.Medicos = _context.medicos.ToList();
-
-            var citasConError = await _context.citas
-                .Include(c => c.Paciente)
-                .Include(c => c.Medico)
-                .ToListAsync();
-
-            return View("Index", citasConError);
+            TempData["Error"] = "El paciente ya tiene una cita en este horario";
+            ModelState.AddModelError("Horario", "El paciente ya tiene una cita en ese horario.");
+            return RedirectToAction("Index");
         }
 
             // Guardar la cita
@@ -107,26 +91,33 @@ public class CitaController : Controller
             // Enviar correo después de guardar
             cita.CorreoEnviado = await _emailService.EnviarCorreoAsync(cita);
             await _context.SaveChangesAsync();
-
-            // Redirigir a Index para recargar todo correctamente
+            TempData["Sucess"] = "La cita fue registrada con exito";
             return RedirectToAction("Index");
         }
         catch (Exception e)
         {
             Console.WriteLine("Error al crear cita: " + e.Message);
+            TempData["Error"] = "Error al crear cita, intente nuevamente";
             return RedirectToAction("Index");
         }
        
     }
+    
 
     // Cambiar estado de la cita
     public async Task<IActionResult> CambiarEstado(int id, string estado)
     {
         var cita = await _context.citas.FindAsync(id);
-        if (cita == null) return NotFound();
+        if (cita == null)
+        {
+            TempData["Error"] = "No se encontro la cita";
+            return RedirectToAction("Index");
+        }
 
         cita.Estado = estado;
         await _context.SaveChangesAsync();
+        
+        TempData["Sucess"] = $"Estado de la cita actualizado a {estado}";
         return RedirectToAction("Index");
     }
     
@@ -134,10 +125,15 @@ public class CitaController : Controller
     public async Task<IActionResult> MarcarAtendida(int id)
     {
         var cita = await _context.citas.FindAsync(id);
-        if (cita == null) return NotFound();
+        if (cita == null)
+        {
+            TempData["Error"] = "No se encontro la cita";
+            return RedirectToAction("Index");
+        }
         
         cita.Estado = "Atendido";
         await _context.SaveChangesAsync();
+        TempData["Success"] = "Cita marcada como atendida";
         return RedirectToAction("Index");
     }
     
@@ -145,12 +141,38 @@ public class CitaController : Controller
     public async Task<IActionResult> MarcarCancelada(int id)
     {
         var cita = await _context.citas.FindAsync(id);
-        if (cita == null) return NotFound();
+        if (cita == null)
+        {
+            TempData["Error"] = "No se encontro la cita";
+            return RedirectToAction("Index");
+        }
         
         cita.Estado = "Cancelado";
         await _context.SaveChangesAsync();
+        TempData["Success"] = "La cita fue cancelada con exito";
         return RedirectToAction("Index");
     }
 
-    
+    public async Task<IActionResult> EliminarCita(int id)
+    {
+        try
+        {
+            var citas = await _context.citas.FirstOrDefaultAsync(c =>  c.Id == id);
+            if (citas == null)
+            {
+                TempData["Error"] = "No se encontro la cita a eliminar";
+                return RedirectToAction("Index");
+            }
+            
+            _context.citas.Remove(citas);
+            await _context.SaveChangesAsync();
+            TempData["Sucess"] = "Cita Eliminado";
+            return RedirectToAction("Index");
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine("Error al eliminar cita" +e.Message);
+            return RedirectToAction("Index");
+        }
+    }
 }

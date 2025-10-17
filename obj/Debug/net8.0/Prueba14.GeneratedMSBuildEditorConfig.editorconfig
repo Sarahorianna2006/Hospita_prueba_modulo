@@ -17,59 +17,59 @@ build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = Prueba14
 build_property.RootNamespace = Prueba14
-build_property.ProjectDir = /home/sarah/Descargas/Prueba14/Prueba14/
+build_property.ProjectDir = /home/sarah/RiderProjects/Hospita_prueba_modulo/
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = /home/sarah/Descargas/Prueba14/Prueba14
+build_property.MSBuildProjectDirectory = /home/sarah/RiderProjects/Hospita_prueba_modulo
 build_property._RazorSourceGeneratorDebug = 
 
-[/home/sarah/Descargas/Prueba14/Prueba14/Views/Cita/Index.cshtml]
+[/home/sarah/RiderProjects/Hospita_prueba_modulo/Views/Cita/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2l0YS9JbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/sarah/Descargas/Prueba14/Prueba14/Views/Home/Index.cshtml]
+[/home/sarah/RiderProjects/Hospita_prueba_modulo/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/sarah/Descargas/Prueba14/Prueba14/Views/Home/Privacy.cshtml]
+[/home/sarah/RiderProjects/Hospita_prueba_modulo/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9Qcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/sarah/Descargas/Prueba14/Prueba14/Views/Medico/EditarMedico.cshtml]
+[/home/sarah/RiderProjects/Hospita_prueba_modulo/Views/Medico/EditarMedico.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWVkaWNvL0VkaXRhck1lZGljby5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/sarah/Descargas/Prueba14/Prueba14/Views/Medico/Index.cshtml]
+[/home/sarah/RiderProjects/Hospita_prueba_modulo/Views/Medico/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWVkaWNvL0luZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/sarah/Descargas/Prueba14/Prueba14/Views/Paciente/EditarPaciente.cshtml]
+[/home/sarah/RiderProjects/Hospita_prueba_modulo/Views/Paciente/EditarPaciente.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUGFjaWVudGUvRWRpdGFyUGFjaWVudGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/sarah/Descargas/Prueba14/Prueba14/Views/Paciente/Index.cshtml]
+[/home/sarah/RiderProjects/Hospita_prueba_modulo/Views/Paciente/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUGFjaWVudGUvSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/sarah/Descargas/Prueba14/Prueba14/Views/Shared/Error.cshtml]
+[/home/sarah/RiderProjects/Hospita_prueba_modulo/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Vycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/sarah/Descargas/Prueba14/Prueba14/Views/Shared/_ValidationScriptsPartial.cshtml]
+[/home/sarah/RiderProjects/Hospita_prueba_modulo/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/sarah/Descargas/Prueba14/Prueba14/Views/_ViewImports.cshtml]
+[/home/sarah/RiderProjects/Hospita_prueba_modulo/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/sarah/Descargas/Prueba14/Prueba14/Views/_ViewStart.cshtml]
+[/home/sarah/RiderProjects/Hospita_prueba_modulo/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/sarah/Descargas/Prueba14/Prueba14/Views/Shared/_Layout.cshtml]
+[/home/sarah/RiderProjects/Hospita_prueba_modulo/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-crzh3p3egt

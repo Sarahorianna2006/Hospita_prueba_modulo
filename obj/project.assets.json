@@ -3013,11 +3013,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/sarah/Descargas/Prueba14/Prueba14/Prueba14.csproj",
+      "projectUniqueName": "/home/sarah/RiderProjects/Hospita_prueba_modulo/Prueba14.csproj",
       "projectName": "Prueba14",
-      "projectPath": "/home/sarah/Descargas/Prueba14/Prueba14/Prueba14.csproj",
+      "projectPath": "/home/sarah/RiderProjects/Hospita_prueba_modulo/Prueba14.csproj",
       "packagesPath": "/home/sarah/.nuget/packages/",
-      "outputPath": "/home/sarah/Descargas/Prueba14/Prueba14/obj/",
+      "outputPath": "/home/sarah/RiderProjects/Hospita_prueba_modulo/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/sarah/.nuget/NuGet/NuGet.Config"

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "LL3X01Z++6CCbQ5x7St0AQDOq5kKwaaJpoLCEvbUELuZoil0s+SoQRoXkDhlkm6az81FGo0eswAZLKp0TEcNnw==",
+  "dgSpecHash": "8fB0O0xMA/jgyupd7Wc59AreOuD9Nxmckp4VP381tIFQnBqG7QgxYaNlsAJeV8pNTyaI+nZ1MhL2wvRVdWSS5g==",
   "success": true,
-  "projectFilePath": "/home/sarah/Descargas/Prueba14/Prueba14/Prueba14.csproj",
+  "projectFilePath": "/home/sarah/RiderProjects/Hospita_prueba_modulo/Prueba14.csproj",
   "expectedPackageFiles": [
     "/home/sarah/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/home/sarah/.nuget/packages/microsoft.bcl.asyncinterfaces/7.0.0/microsoft.bcl.asyncinterfaces.7.0.0.nupkg.sha512",
